@@ -34,6 +34,8 @@ Wasserstein style Vectorizers
    :template: class.rst
 
    WassersteinVectorizer
+   WassersteinDagVectorizer
+   CausalWassersteinVectorizer
    SinkhornVectorizer
    ApproximateWassersteinVectorizer
 

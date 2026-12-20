@@ -14,6 +14,8 @@ from .linear_optimal_transport import (
     SinkhornVectorizer,
     ApproximateWassersteinVectorizer,
 )
+from .wasserstein_dag_vectorizer import WassersteinDagVectorizer
+from .causal_wasserstein_vectorizer import CausalWassersteinVectorizer
 from .mixed_gram_vectorizer import LZCompressionVectorizer, BytePairEncodingVectorizer
 
 from .signature_vectorizer import SignatureVectorizer
@@ -34,6 +36,8 @@ __all__ = [
     "KDEVectorizer",
     "LabelledTreeCooccurrenceVectorizer",
     "WassersteinVectorizer",
+    "WassersteinDagVectorizer",
+    "CausalWassersteinVectorizer",
     "SinkhornVectorizer",
     "ApproximateWassersteinVectorizer",
     "EdgeListVectorizer",
