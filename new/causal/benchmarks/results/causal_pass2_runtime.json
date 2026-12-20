@@ -1,0 +1,399 @@
+{
+  "metadata": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "numba": "0.68.1",
+      "pynndescent": "0.8.1",
+      "vectorizers": "0.2.3"
+    },
+    "numba_threads": 2,
+    "openblas_num_threads": "1",
+    "dimension": 128,
+    "eta": 0.5,
+    "repeats": 5,
+    "budget_bytes": 268435456,
+    "baseline": "/workspace/scratch/2123e754d320/pass1/vectorizers/causal_wasserstein_vectorizer.py",
+    "current": "/workspace/scratch/2123e754d320/repo/vectorizers/causal_wasserstein_vectorizer.py",
+    "source_sha256": {
+      "pass1": "be6a68d0cfa837303ead67ed6231482a7f31901896ae2532b971309c40a4c2fb",
+      "pass2": "e95024d0e1b913ad22dc38091c073e7587386cfd1593ee96798aed100e6e0507"
+    },
+    "arguments": [
+      "--baseline",
+      "pass1/vectorizers/causal_wasserstein_vectorizer.py",
+      "--output",
+      "benchmarks/causal_pass2_runtime",
+      "--repeats",
+      "5"
+    ],
+    "notes": [
+      "Warm per-stage timings; input construction and statistics are excluded.",
+      "No all-pairs distances, cloud transport, or end-to-end LOT timing is included.",
+      "First-call timings may load Numba disk caches and are not clean compilation timings.",
+      "H and B count both active histogram blocks after exact support-class coalescing.",
+      "Compressed coordinates retain shared count levels and one coordinate per graph with private features.",
+      "For native strings H and B describe equivalent path DAGs; native code uses the compact trie.",
+      "Fixed random seeds define each implementation; their Gaussian realizations need not agree."
+    ]
+  },
+  "workloads": [
+    {
+      "name": "native_strings",
+      "input_type": "strings",
+      "catalogue_size": 2000,
+      "unique_classes": 2000,
+      "vertices": 128000,
+      "edges": 126000,
+      "histogram_nnz": 256000,
+      "count_groups": 63772,
+      "unit_threshold_width": 63772,
+      "private_features": 58964,
+      "private_coordinates": 2000,
+      "compressed_coordinates": 6808,
+      "encode": {
+        "initial_seconds": {
+          "pass1": 0.05425201800017021,
+          "pass2": 0.022468508999963888
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.0213889740000468,
+            0.018337443999826064,
+            0.017799979000074018,
+            0.017343657999845163,
+            0.020634954999877664
+          ],
+          "pass2": [
+            0.015044689999967886,
+            0.014416957000094044,
+            0.01680164100002912,
+            0.01747368899987123,
+            0.01696863699999085
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.018337443999826064,
+          "pass2": 0.01680164100002912
+        },
+        "speedup": 1.0914079166311363
+      },
+      "compressed_tree_nodes": 2901,
+      "tree": {
+        "initial_seconds": {
+          "pass1": 0.0089339700000437,
+          "pass2": 0.0072607609999977285
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.007105942999942272,
+            0.006921020999925531,
+            0.007177968999940276,
+            0.007303002999833552,
+            0.007749759000034828
+          ],
+          "pass2": [
+            0.007470498999964548,
+            0.007462277000058748,
+            0.008372903999998016,
+            0.006967819999999847,
+            0.006830308000189689
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.007177968999940276,
+          "pass2": 0.007462277000058748
+        },
+        "speedup": 0.9619006370151854
+      }
+    },
+    {
+      "name": "path_dags",
+      "input_type": "dag",
+      "catalogue_size": 2000,
+      "unique_classes": 2000,
+      "vertices": 128000,
+      "edges": 126000,
+      "histogram_nnz": 256000,
+      "count_groups": 63772,
+      "unit_threshold_width": 63772,
+      "private_features": 58964,
+      "private_coordinates": 2000,
+      "compressed_coordinates": 6808,
+      "encode": {
+        "initial_seconds": {
+          "pass1": 0.3966221159998895,
+          "pass2": 0.16861991399991894
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.33302838800000245,
+            0.3167574260000947,
+            0.31802101900007074,
+            0.36083767600007377,
+            0.34563766999986
+          ],
+          "pass2": [
+            0.16977485100005651,
+            0.16348915300000044,
+            0.1491882140001053,
+            0.2035247519997938,
+            0.18561240600001838
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.33302838800000245,
+          "pass2": 0.16977485100005651
+        },
+        "speedup": 1.9615884569375448
+      },
+      "histogram": {
+        "initial_seconds": {
+          "pass1": 0.21882586600008835,
+          "pass2": 0.139626539000119
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.17285219299992605,
+            0.15331267900000967,
+            0.181891534999977,
+            0.14174007600013283,
+            0.13780783299989707
+          ],
+          "pass2": [
+            0.1432476620000216,
+            0.1327551979998134,
+            0.11402301999987685,
+            0.11260273199991389,
+            0.14286776799986
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.15331267900000967,
+          "pass2": 0.1327551979998134
+        },
+        "speedup": 1.1548525504833729
+      },
+      "projection": {
+        "initial_seconds": {
+          "pass1": 0.1937376339999446,
+          "pass2": 0.03826874800006408
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.17103884699986338,
+            0.17642182700001285,
+            0.1784744829999454,
+            0.19446354100000462,
+            0.1791829549999875
+          ],
+          "pass2": [
+            0.03624626500004524,
+            0.03446990499992353,
+            0.036116063999998005,
+            0.034628657999974166,
+            0.04536849999999504
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.1784744829999454,
+          "pass2": 0.036116063999998005
+        },
+        "speedup": 4.9416925111206815
+      }
+    },
+    {
+      "name": "repeated_forks",
+      "input_type": "dag",
+      "catalogue_size": 300,
+      "unique_classes": 300,
+      "vertices": 365250,
+      "edges": 364950,
+      "histogram_nnz": 2400,
+      "count_groups": 2101,
+      "unit_threshold_width": 3631,
+      "private_features": 300,
+      "private_coordinates": 300,
+      "compressed_coordinates": 2101,
+      "encode": {
+        "initial_seconds": {
+          "pass1": 0.27227150199996686,
+          "pass2": 0.15123023700016347
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.24622966199990515,
+            0.24798954300013065,
+            0.2371767849999742,
+            0.24545604700006152,
+            0.23715177899998707
+          ],
+          "pass2": [
+            0.15186819600012313,
+            0.12701437999999143,
+            0.14961907299993982,
+            0.1395247109999218,
+            0.13876333100006377
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.24545604700006152,
+          "pass2": 0.1395247109999218
+        },
+        "speedup": 1.7592299259462296
+      },
+      "histogram": {
+        "initial_seconds": {
+          "pass1": 0.2134764960001121,
+          "pass2": 0.14142972400009057
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.20367736699995476,
+            0.1908472709999387,
+            0.20072034099985103,
+            0.17726748400014003,
+            0.18557839799996145
+          ],
+          "pass2": [
+            0.12767833799989603,
+            0.13224530999991657,
+            0.1441077919998861,
+            0.13190665199999785,
+            0.11835013899985825
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.1908472709999387,
+          "pass2": 0.13190665199999785
+        },
+        "speedup": 1.4468358350869357
+      },
+      "projection": {
+        "initial_seconds": {
+          "pass1": 0.06367536900006598,
+          "pass2": 0.006585479000023042
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.04095448700013549,
+            0.04446811100001469,
+            0.03917556299984426,
+            0.04278889300007904,
+            0.03995337600008497
+          ],
+          "pass2": [
+            0.0062755029998697864,
+            0.0055528100001538405,
+            0.005441267000151129,
+            0.005599439000206985,
+            0.005953618999910759
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.04095448700013549,
+          "pass2": 0.005599439000206985
+        },
+        "speedup": 7.314033959227271
+      }
+    },
+    {
+      "name": "diverse_sparse_dags",
+      "input_type": "dag",
+      "catalogue_size": 400,
+      "unique_classes": 400,
+      "vertices": 38400,
+      "edges": 62418,
+      "histogram_nnz": 76260,
+      "count_groups": 74820,
+      "unit_threshold_width": 75238,
+      "private_features": 74242,
+      "private_coordinates": 400,
+      "compressed_coordinates": 978,
+      "encode": {
+        "initial_seconds": {
+          "pass1": 0.23810345000015332,
+          "pass2": 0.057423831000050995
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.2505191539999032,
+            0.22908834600002592,
+            0.23442023500001596,
+            0.2522430970000187,
+            0.2500651039999866
+          ],
+          "pass2": [
+            0.05746791499996107,
+            0.0634472240001287,
+            0.0611643689999255,
+            0.05571381599997949,
+            0.06453780799984088
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.2500651039999866,
+          "pass2": 0.0611643689999255
+        },
+        "speedup": 4.088411408287253
+      },
+      "histogram": {
+        "initial_seconds": {
+          "pass1": 0.06679043999997702,
+          "pass2": 0.05284419700001308
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.0672548929999266,
+            0.05952069299996765,
+            0.07153562500002408,
+            0.06350294600019879,
+            0.06033980600000177
+          ],
+          "pass2": [
+            0.053916232999881686,
+            0.05614098899991404,
+            0.05179707699994651,
+            0.05589956899984827,
+            0.05220952399986345
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.06350294600019879,
+          "pass2": 0.053916232999881686
+        },
+        "speedup": 1.1778075445355787
+      },
+      "projection": {
+        "initial_seconds": {
+          "pass1": 0.20455075299992131,
+          "pass2": 0.004158493999966595
+        },
+        "warm_seconds": {
+          "pass1": [
+            0.20167018799998004,
+            0.2039897239999391,
+            0.20325925800011646,
+            0.1997849959998348,
+            0.18324898199989548
+          ],
+          "pass2": [
+            0.003933352999865747,
+            0.004241436000029353,
+            0.004120375999946191,
+            0.004194894999955068,
+            0.004838962000121683
+          ]
+        },
+        "median_seconds": {
+          "pass1": 0.20167018799998004,
+          "pass2": 0.004194894999955068
+        },
+        "speedup": 48.07514562394057
+      }
+    }
+  ]
+}

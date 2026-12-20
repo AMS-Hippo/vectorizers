@@ -1,0 +1,84 @@
+{
+  "catalogue_size": 2000,
+  "clouds": 200,
+  "support_per_cloud": 64,
+  "parameters": {
+    "input_type": "strings",
+    "eta": 0.5,
+    "graph_dimension": 128,
+    "reference_size": 32,
+    "n_components": null,
+    "random_state": 917
+  },
+  "transform": {
+    "initial_seconds": {
+      "pass1": 7.771461043999807,
+      "pass2": 0.059287473000040336
+    },
+    "warm_seconds": {
+      "pass1": [
+        0.05664668999997957,
+        0.056646919000058915,
+        0.0552160349998303,
+        0.07206856799984962,
+        0.07062831899997946
+      ],
+      "pass2": [
+        0.05655359299998963,
+        0.05688104400019256,
+        0.07276381900010165,
+        0.0726874570000291,
+        0.07174452100002782
+      ]
+    },
+    "median_seconds": {
+      "pass1": 0.056646919000058915,
+      "pass2": 0.07174452100002782
+    },
+    "speedup": 0.7895643905690993
+  },
+  "fit_without_transports": {
+    "initial_seconds": {
+      "pass1": 0.016755638999939038,
+      "pass2": 0.018706688000065697
+    },
+    "warm_seconds": {
+      "pass1": [
+        0.01832997399992564,
+        0.01953675899994778,
+        0.019269266000037533,
+        0.017319908999979816,
+        0.020717694999802916
+      ],
+      "pass2": [
+        0.017797431999952096,
+        0.016687709000052564,
+        0.019635222999795587,
+        0.022179756000014095,
+        0.022691427999916414
+      ]
+    },
+    "median_seconds": {
+      "pass1": 0.019269266000037533,
+      "pass2": 0.019635222999795587
+    },
+    "speedup": 0.9813622183072805
+  },
+  "output_shape": [
+    200,
+    4096
+  ],
+  "coordinate_agreement": "exact graph/reference vectors; LOT outputs agree to 1e-12",
+  "source_sha256": {
+    "pass1": "be6a68d0cfa837303ead67ed6231482a7f31901896ae2532b971309c40a4c2fb",
+    "pass2": "c0dd9d646045fd17d60cdab8c3772876c153641f5f5de0dd9cda69dec1e696b0"
+  },
+  "notes": [
+    "Warm medians of five alternating-order runs.",
+    "First-call timing includes any required backend compilation; do not compare it as throughput.",
+    "No all-pairs graph or cloud distances were formed.",
+    "The same existing transport solver is used in both versions.",
+    "Subsequent private-feature aggregation changes only DAG histogram encoding. The native-string and outer-transform paths measured here remain unchanged; these outer measurements were not rerun. Original measured source hashes are retained."
+  ],
+  "later_source_sha256": "e95024d0e1b913ad22dc38091c073e7587386cfd1593ee96798aed100e6e0507"
+}
